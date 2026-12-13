@@ -62,22 +62,23 @@ describe("reconciliation with the registrar's export", () => {
       // move rather than carried across.
       if (type === "SOA" || type === "NS") continue;
 
-      // The export's A records are GitHub Pages' four addresses. They are
-      // retired on purpose: the apex now points at CloudFront through a CNAME
-      // that Cloudflare flattens, which a literal comparison cannot express.
+      // The export's A records were the former GitHub Pages addresses, now retired.
+      // The apex now points at CloudFront through a CNAME that Cloudflare
+      // flattens, which a literal comparison cannot express.
       if (type === "A") continue;
 
       expect(covered.has(type), `${type} appears in the export`).toBe(true);
     }
   });
 
-  it("keeps the GitHub organisation verification record and drops the Pages one", () => {
+  it("keeps the GitHub organisation verification record and excludes the retired site challenge", () => {
     const org = "_gh-neocom-cloud-o";
 
     expect(zoneFile).toContain(org);
     expect(EXPECTED_RECORDS.some((record) => record.name.startsWith(`${org}.`))).toBe(true);
 
-    // The Pages challenge belongs to hosting the site on GitHub, which is over.
+    // The retired GitHub Pages challenge remains in the historical export,
+    // but it is not an expected DNS record.
     expect(zoneFile).toContain("_github-pages-challenge-neocom-cloud");
     expect(
       EXPECTED_RECORDS.some((record) => record.name.includes("_github-pages-challenge"))
