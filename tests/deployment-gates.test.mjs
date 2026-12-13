@@ -9,7 +9,7 @@ import {
 } from "../scripts/resolve-deployment-gates.mjs";
 
 describe("deployment gate policy", () => {
-  it("runs the Pages and browser gates only for Q.A.E2E promotion pull requests", () => {
+  it("runs the site status and browser gates only for Q.A.E2E promotion pull requests", () => {
     expect(resolveDeploymentGates("pull_request", "Q.A.E2E", "main")).toEqual({
       "deploy-status": true,
       "browser-e2e": true,
